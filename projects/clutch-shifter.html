@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2WD to 4WD clutch shifter | Ethan Chase</title>
+<meta name="claude:search" content="I lead the design of the first system that lets a UBC Baja driver switch between two and four wheel drive from the seat.">
+<meta name="description" content="I lead the design of the first system that lets a UBC Baja driver switch between two and four wheel drive from the seat.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&amp;display=swap">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="../index.html">Ethan Chase</a>
+  <nav aria-label="Main"><a href="../index.html#projects">Projects</a><a href="../index.html#experience">Experience</a><a href="../index.html#about">About</a><a href="../ethan-chase-resume.pdf">Résumé</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap phead"><a href="../index.html#projects">All projects</a><h1>2WD to 4WD clutch shifter</h1><p>I lead the design of the first system that lets a UBC Baja driver switch between two and four wheel drive from the seat.</p><dl class="meta"><div><dt>Team</dt><dd>UBC Baja SAE, Driver Controls</dd></div><div><dt>My role</dt><dd>Sole design lead</dd></div><div><dt>Status</dt><dd>In manufacturing for the 2027 car</dd></div><div><dt>Tools</dt><dd>SolidWorks, ANSYS, Excel</dd></div></dl></div>
+<div class="wrap shot"><img src="../img/shifter-clutch.jpg" width="1400" height="963" alt="CAD of the dog clutch with its shift fork, link and bell crank"></div>
+<div class="wrap"><section class="row"><div><h2>No earlier design to copy</h2><p>The 2027 car gains a dog clutch, a toothed coupling that locks the front axle to the drivetrain. Something has to slide it, and the team had never built that system.</p><p>The lever has to suit 5th to 95th percentile drivers, stay clear of a five second exit, and leave the car in 2WD if anything fails.</p></div><figure class="fig"><img src="../img/shifter-frame.jpg" width="1174" height="868" alt="CAD of the car frame showing the lever, cable and clutch" loading="lazy"><figcaption>The lever sits by the driver. The clutch is at the opposite end of a routed cable.</figcaption></figure></section><section class="row"><div><h2>I chose the lowest risk concept</h2><p>I scored the concepts in a weighted decision matrix, then tested the ranking with a risk matrix and a sensitivity analysis. Risk came first because nobody on the team had experience with this clutch, followed by mass and serviceability.</p><p>The winner uses a pull cable and a bell crank. Cables only pull well, so the crank turns that pull into a push on the fork. A spring brings the clutch back to 2WD.</p></div><figure class="fig"><img src="../img/shifter-crank.jpg" width="1400" height="790" alt="Bell crank and shift fork with arrows showing input and output motion" loading="lazy"><figcaption>The bell crank halves the travel and doubles the force.</figcaption></figure></section></div><section class="wide"><div class="wrap"><h2>Try the lever</h2>
+<p class="lede">Drag the slider to pull on the lever. The clutch needs 84 N at the fork before it will slide.</p>
+<div class="try">
+<div class="pull"><label for="hand">Hand force</label><input type="range" id="hand" min="0" max="100" step="1" value="30"><output id="hand-out" for="hand">0 N (0.0 lbf)</output></div>
+<svg id="mech" viewBox="34 12 636 226" role="img" aria-labelledby="mt md"><title id="mt">Simplified shifter mechanism</title><desc id="md">A lever pulls a cable, which turns a bell crank that pushes one half of a toothed clutch into the other.</desc>
+<g class="mv" id="m-lever" style="transform-origin:110px 150px"><path class="ln thick" d="M110 190V50"/><rect class="bd" x="100" y="24" width="20" height="46" rx="4"/></g>
+<circle class="bd" cx="110" cy="150" r="7"/><path class="ln" d="M92 168h36"/>
+<g class="mv" id="m-cable"><path class="ln" d="M110 190H470"/></g><rect class="bd" x="190" y="182" width="180" height="16" rx="4"/>
+<path class="ln mv" id="m-spring" d="M470 190l10-8 12 16 12-16 12 16 12-16 12 16 10-8" style="transform-origin:550px 190px"/><path class="ln" d="M550 170v40"/>
+<g class="mv" id="m-crank" style="transform-origin:470px 120px"><path class="ln thick" d="M470 190V85"/></g><circle class="bd" cx="470" cy="120" r="7"/>
+<g class="mv" id="m-fork"><path class="ln go" d="M462 85H556"/><path class="bd go" d="M556 48h30v14h13v18h-13v16h13v18h-13v14h-30z"/></g>
+<path class="bd go" d="M650 48h-32v14h13v18h-13v16h13v18h-13v14h32z"/>
+<text x="90" y="52" text-anchor="end">Lever</text><text x="280" y="222" text-anchor="middle">Cable</text><text x="512" y="232" text-anchor="middle">Return spring</text><text x="452" y="106" text-anchor="end">Bell crank</text><text x="603" y="34" text-anchor="middle">Dog clutch</text></svg>
+<p id="say" aria-live="polite" aria-atomic="true">The spring holds the clutch in 2WD.</p>
+<dl class="nums"><div><dt>Cable at the lever</dt><dd id="n1">0 N</dd></div><div><dt>After cable friction</dt><dd id="n2">0 N</dd></div><div><dt>After the spring</dt><dd id="n3">0 N</dd></div><div><dt>At the shift fork</dt><dd id="n4">0 N</dd></div></dl>
+</div><p class="fine">Simplified and not to scale. The lever multiplies the pull by 2.75, the cable passes on 71% of it, the return spring takes 42 N, and the bell crank doubles what is left.</p></div></section>
+<script src="../slider.js"></script><div class="wrap"><section class="row"><div><h2>Measured first, then sized</h2><p>My early friction estimate was far too high. I measured the previous car's driveline with a torque wrench and found about 3 N·m of residual torque.</p><p>That number set the cable force, lever length and fork thickness, and let me make the parts lighter.</p></div><figure class="fig"><img src="../img/shifter-fbd.jpg" width="1400" height="904" alt="Hand drawn free body diagram of the full shift mechanism" loading="lazy"><figcaption>Free body diagram of the full load path.</figcaption></figure></section><section class="row"><div><h2>The cheap part breaks first</h2><p>The shift fork sits inside the clutch housing, so replacing it means taking apart the powertrain. I made a cable tab the weak link. If a driver pulls too hard, the tab breaks, the spring returns the clutch to 2WD, and the car keeps driving.</p></div><figure class="fig"><img src="../img/shifter-fuse.jpg" width="1400" height="854" alt="Breakaway cable tab with force arrows" loading="lazy"><figcaption>The breakaway tab, with the cable forces that act on it.</figcaption></figure></section><section class="row"><div><h2>Every part clears its target so far</h2><p>I checked each part in ANSYS at 267 N, about three times the normal shifting force. The design had a positive first review in November 2026 at 602 g and $320, including the cable and hardware.</p><p>Next up are tolerances, cable routing, welding jigs, and a closer look at fatigue and wear.</p></div><div class="fig"><ul class="bars"><li><span>Guard</span><span class="t"><i style="width:27.5%">2.2</i></span></li><li><span>Shift fork</span><span class="t"><i style="width:28.7%">2.3</i></span></li><li><span>Crank tabs</span><span class="t"><i style="width:36.2%">2.9</i></span></li><li><span>Lever</span><span class="t"><i style="width:53.8%">4.3</i></span></li><li><span>Bell crank</span><span class="t"><i style="width:95.0%">7.6</i></span></li></ul><p style="font-size:15px;color:var(--soft);margin-top:16px">Lowest factor of safety in ANSYS with 267 N at the fork. The red line marks the 1.5 target. The lever result is still being refined.</p></div></section></div>
+<div class="wrap next"><a href="../index.html#projects">All projects</a><a href="fatigue-rig.html">Next: Fatigue test rig</a></div>
+</main>
+<footer class="foot" id="contact"><div class="wrap">
+  <h2>Hiring for May 2027?</h2>
+  <p style="margin-top:14px">I'm looking for a 4 or 8 month co-op in mechanical design. Email is the fastest way to reach me.</p>
+  <ul><li><a href="mailto:ethan.08@icloud.com">ethan.08@icloud.com</a></li><li><a href="https://www.linkedin.com/in/ethan-chase-18a4b53a9/">LinkedIn</a></li><li><a href="../ethan-chase-resume.pdf">Résumé (PDF)</a></li></ul>
+  <small>Ethan Chase, Vancouver, BC</small>
+</div></footer>
+<script src="../enlarge.js"></script>
+</body>
+</html>
